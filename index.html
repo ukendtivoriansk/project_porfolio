@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Emmanuela Grace Djetti Rasmussen</title>
+<meta name="description" content="Portfolio d'Emmanuela Grace Djetti Rasmussen : des projets réalisés avec l'intelligence artificielle. / Portfolio of projects made with artificial intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sodium:#F3ACF0;--ink:#0A0A0A;--paper:#FFFFFF;
+  --blue:#2370E8;--magenta:#F04FE0;--green:#1FAE78;--lavender:#A98BF7;--yellow:#F5B800;--orange:#FF5A36;--red:#F0341A;--candy:#FFA9F5;
+  --display:"Archivo","Arial Black",sans-serif;
+  --cols:4;--gutter:12px;--margin:16px;--sec-pad:64px;--header-h:56px;
+}
+@media(min-width:768px){:root{--cols:8;--margin:20px;--sec-pad:88px;--header-h:64px}}
+@media(min-width:1024px){:root{--cols:12;--gutter:16px;--margin:28px;--sec-pad:120px}}
+*,*::before,*::after{box-sizing:border-box}
+html{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;background:var(--sodium);color:var(--ink);-webkit-font-smoothing:antialiased;scroll-padding-top:80px}
+html.motion-on{scroll-behavior:smooth}
+body{margin:0;padding-top:var(--header-h);line-height:1.45}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+[data-surface=sodium]{background:var(--sodium);color:var(--ink)}
+[data-surface=paper]{background:var(--paper);color:var(--ink)}
+[data-surface=ink]{background:var(--ink);color:var(--sodium)}
+[data-surface=red]{background:var(--red);color:var(--candy)}
+[data-surface=red] .btn{background:var(--candy);color:var(--red)}
+.t-display{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.88}
+
+.t-micro{font-size:.8125rem;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.t-small{font-size:.9375rem;font-weight:500;line-height:1.25}
+.t-body{font-size:clamp(1rem,.94rem + .25vw,1.125rem);max-width:62ch}
+.t-lead{font-size:clamp(1.25rem,.95rem + .95vw,1.75rem);font-weight:500;line-height:1.1;letter-spacing:-.02em}
+.t-h2{font-size:clamp(1.75rem,1rem + 2.4vw,3rem);font-weight:600;line-height:1.05;letter-spacing:-.03em}
+
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);padding-inline:var(--margin)}
+.full{grid-column:1/-1}
+.sec{padding-block:var(--sec-pad)}
+
+/* Header */
+.site-header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:50;display:flex;align-items:center}
+.site-header .grid{width:100%;align-items:center}
+.logo{grid-column:1/3;font-weight:700;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
+.logo i{display:inline-block;width:12px;height:12px;background:currentColor}
+.nav{grid-column:3/-1;justify-self:end;display:flex;gap:4px;align-items:center}
+.nav a,.nav button{padding:6px 6px;position:relative;white-space:nowrap}
+.u::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left}
+.u:hover::after,.u:focus-visible::after{transform:scaleX(1);transition:transform 180ms steps(6)}
+@media(max-width:600px){.nav .hide-sm{display:none}}
+
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;height:48px;padding:0 20px;background:var(--ink);color:var(--sodium);font-weight:600;overflow:hidden}
+[data-surface=ink] .btn{background:var(--sodium);color:var(--ink)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.btn:hover::before{transform:scaleX(1);transition:transform 240ms steps(6)}
+.btn:hover{color:var(--paper)}
+.btn span{position:relative}
+
+/* Hero */
+.hero{padding:24px var(--margin) 48px}
+@media(min-width:1024px){.hero{min-height:calc(100svh - var(--header-h));display:flex;flex-direction:column;justify-content:space-between}}
+.hero-top{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter)}
+.hero-top > :nth-child(1){grid-column:1/3}
+.hero-top > :nth-child(2){grid-column:3/-1;justify-self:end;text-align:right}
+#hero-canvas{display:block;width:100%;margin-top:48px;cursor:crosshair}
+.hero-bottom{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);row-gap:24px;margin-top:48px;align-items:end}
+.hero-bottom .intro{grid-column:1/-1}
+.hero-bottom .cta{grid-column:1/-1}
+@media(min-width:1024px){.hero-bottom .intro{grid-column:5/11}.hero-bottom .cta{grid-column:11/13;justify-self:end}}
+
+/* About */
+.about-label{grid-column:1/-1;margin-bottom:24px}
+.about-text{grid-column:1/-1}
+.skills{grid-column:1/-1;margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px var(--gutter)}
+@media(min-width:1024px){.about-label{grid-column:1/4;margin:0}.about-text{grid-column:5/13}.skills{grid-column:5/13;grid-template-columns:repeat(4,1fr)}}
+.skills li{border-top:1px solid currentColor;padding-top:8px}
+.skills b{display:block;font-weight:600;margin-bottom:4px}
+
+/* Stats */
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:32px var(--gutter)}
+@media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat svg{display:block;height:56px;width:auto}
+.stat p{margin-top:8px}
+
+/* Projects */
+.proj-head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chip .sw{width:10px;height:10px;border:1px solid var(--ink)}
+.count{grid-column:1/-1;margin-top:24px}
+.proj-grid{grid-column:1/-1;margin-top:24px;display:grid;grid-template-columns:1fr;gap:var(--gutter)}
+@media(min-width:768px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.proj-grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;width:100%;text-align:left;background:var(--card);color:var(--ink);transition:transform 120ms steps(2)}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.card:active{transform:none;box-shadow:none}
+.card-body{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:18px 18px 16px;flex:1}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{font-size:clamp(1.5rem,1.1rem + 1.2vw,2.25rem);font-weight:500;letter-spacing:-.03em;line-height:1.02}
+.arrow{width:24px;height:24px;flex-shrink:0;transition:transform 140ms steps(2)}
+.card:hover .arrow{transform:translate(3px,-3px)}
+.card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.card-foot p{max-width:34ch}
+.tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--ink)}
+.tile canvas,.tile img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.tile canvas{image-rendering:pixelated}
+@media(min-width:768px){
+  .card.feat{grid-column:span 2;flex-direction:row}
+  .card.feat .tile{width:42%;flex-shrink:0;align-self:stretch;aspect-ratio:auto;min-height:360px}
+}
+.tag{display:inline-block;padding:1px 6px;font-weight:600;background:var(--ink);color:var(--card,var(--sodium))}
+.big-title{font-size:clamp(2.75rem,1rem + 7vw,8rem)}
+.empty{grid-column:1/-1;padding:64px 0}
+
+/* Contact */
+.contact-big{grid-column:1/-1;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(2rem,.5rem + 5.6vw,6.5rem);letter-spacing:-.03em;line-height:.95;overflow-wrap:anywhere}
+.contact-title{grid-column:1/-1;font-size:clamp(3rem,1rem + 8vw,10rem);margin-bottom:40px}
+.contact-big a{position:relative;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size 300ms steps(8)}
+.contact-big a:hover{background-size:100% 3px}
+.contact-phone{grid-column:1/-1;margin-top:20px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,.8rem + 2.6vw,3.25rem);letter-spacing:-.02em;line-height:1}
+.contact-phone a{background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size 300ms steps(8)}
+.contact-phone a:hover{background-size:100% 3px}
+.lang{margin-left:6px;height:32px;padding:0 10px;border:1.5px solid currentColor;font-weight:700;letter-spacing:.04em}
+.lang:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.links{grid-column:1/-1;margin-top:48px;display:flex;flex-wrap:wrap;gap:8px 24px}
+.links a{position:relative;padding:4px 0}
+.foot{grid-column:1/-1;margin-top:96px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-bottom:24px}
+
+/* Band */
+.band{overflow:hidden;padding-block:clamp(24px,4vw,56px);border-block:2px solid var(--ink)}
+.band-track{display:flex;white-space:nowrap;font-size:clamp(4rem,2rem + 10vw,13rem);width:max-content}
+html.motion-on .band-track{animation:slide 22s steps(110) infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.band-track span{padding-right:.4em}
+/* Modal */
+.modal{position:fixed;inset:0;z-index:90;display:none;overflow-y:auto}
+.modal.open{display:block}
+.modal-inner{min-height:100%;padding-bottom:64px}
+.modal-top{position:sticky;top:0;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--margin);background:inherit;z-index:2;border-bottom:1px solid currentColor}
+.modal .tile{aspect-ratio:12/5;border-bottom:1px solid var(--ink)}
+@media(max-width:767px){.modal .tile{aspect-ratio:4/3}}
+.modal-body{margin-top:48px;row-gap:32px}
+.modal-body .l{grid-column:1/-1}.modal-body .r{grid-column:1/-1}
+@media(min-width:1024px){.modal-body .l{grid-column:1/5}.modal-body .r{grid-column:6/13}}
+.facts{border-top:1px solid var(--ink);margin-top:24px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--ink)}
+.gallery{display:grid;gap:var(--gutter);margin-top:32px;grid-template-columns:1fr}
+@media(min-width:768px){.gallery{grid-template-columns:1fr 1fr}}
+.gallery img{width:100%;display:block;border:1px solid var(--ink)}
+.prose p+p{margin-top:16px}
+html.modal-open{overflow:hidden}
+
+/* Effects */
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#wipe{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120;display:none}
+.reveal{opacity:0;transform:translateY(8px)}
+.reveal.in{opacity:1;transform:none;transition:opacity 240ms steps(4),transform 240ms steps(4)}
+html:not(.motion-on) .reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-surface="sodium">
+
+<header class="site-header" data-surface="sodium" id="header">
+  <div class="grid">
+    <a class="logo" href="#top" id="logo"><i></i><span></span></a>
+    <nav class="nav t-small" id="nav">
+      <a class="u hide-sm" href="#apropos" data-i18n="navAbout">À propos</a>
+      <a class="u" href="#projets" data-i18n="navProjects">Projets</a>
+      <a class="u hide-sm" href="#contact" data-i18n="navContact">Contact</a>
+      <button class="u t-micro" id="motion-btn" aria-pressed="true">(Animation : on)</button>
+      <button class="lang t-micro" id="lang-btn" lang="en">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" data-surface="sodium">
+    <div class="hero-top t-micro">
+      <p id="hero-role"></p>
+      <p id="hero-loc"></p>
+    </div>
+    <canvas id="hero-canvas" role="img" aria-label="Portfolio"></canvas>
+    <div class="hero-bottom">
+      <p class="intro t-lead" id="hero-intro"></p>
+      <div class="cta"><a class="btn t-small" href="#projets"><span data-i18n="cta">Voir les projets ↓</span></a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="apropos" data-surface="paper">
+    <div class="grid">
+      <p class="about-label t-micro" data-i18n="aboutLabel">(01) À propos</p>
+      <div class="about-text reveal">
+        <p class="t-h2" id="about-title"></p>
+        <p class="t-body" id="about-text" style="margin-top:24px"></p>
+      </div>
+      <ul class="skills t-small reveal" id="skills"></ul>
+    </div>
+  </section>
+
+  <section class="sec" data-surface="ink">
+    <div class="grid">
+      <p class="full t-micro" style="margin-bottom:32px" data-i18n="statsLabel">(02) En chiffres</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projets" data-surface="sodium">
+    <div class="grid">
+      <div class="proj-head">
+        <div>
+          <p class="t-micro" data-i18n="projLabel">(03) Projets</p>
+          <h2 class="t-display big-title" style="margin-top:12px" data-i18n="projTitle">Projets</h2>
+        </div>
+        <div class="filters t-small" id="filters" role="group"></div>
+      </div>
+      <p class="count t-micro" id="count" aria-live="polite"></p>
+      <div class="proj-grid" id="proj-grid"></div>
+    </div>
+  </section>
+
+  <section class="band" data-surface="red" aria-hidden="true">
+    <div class="band-track t-display" id="band"></div>
+  </section>
+
+  <section class="sec" id="contact" data-surface="red">
+    <div class="grid">
+      <p class="full t-micro" style="margin-bottom:24px" data-i18n="contactLabel">(04) Contact</p>
+      <h2 class="contact-title t-display" data-i18n-html="contactTitle">On en<br>parle ?</h2>
+      <p class="contact-big"><a id="mail" href="#"></a></p>
+      <p class="contact-phone"><a id="phone" href="#"></a></p>
+      <div class="links t-small" id="links"></div>
+      <div class="foot t-micro"><span id="copy"></span><span data-i18n="madeWith">Site réalisé avec l'IA</span><a class="u" href="#top" style="position:relative" data-i18n="toTop">(Haut de page)</a></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" data-surface="paper">
+  <div class="modal-inner">
+    <div class="modal-top t-micro"><span id="m-idx"></span><button class="u" id="m-close" style="position:relative;padding:6px" data-i18n="close">(Fermer ✕)</button></div>
+    <div class="tile" id="m-cover"></div>
+    <div class="grid modal-body">
+      <div class="l">
+        <p class="t-micro" id="m-cat"></p>
+        <h2 class="t-h2" id="m-title" style="margin-top:12px"></h2>
+        <div class="facts t-small" id="m-facts"></div>
+        <div id="m-link" style="margin-top:24px"></div>
+      </div>
+      <div class="r">
+        <div class="prose t-lead" id="m-desc"></div>
+        <div class="gallery" id="m-gallery"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<canvas id="wipe" aria-hidden="true"></canvas>
+
+<script>
+/* =====================================================================
+   ✏️  MODIFIEZ ICI : vos informations et vos projets
+   Chaque texte existe en deux langues : fr (français) et en (anglais).
+   Exemple : { fr: "Bonjour", en: "Hello" }. Modifiez les deux.
+   - image : chemin vers une image (ex. "images/mon-projet.jpg").
+     Laissez vide "" pour obtenir une illustration pixel générée.
+   - gallery : liste d'images supplémentaires affichées dans le détail.
+   ===================================================================== */
+const PROFILE = {
+  name: "Emmanuela Grace Djetti Rasmussen",
+  shortName: "Emmanuela Grace",   // version courte affichée en haut à gauche
+  band: { fr: ["Idées", "IA", "Design", "Projets"], en: ["Ideas", "AI", "Design", "Projects"] },   // bandeau défilant rouge
+  heroWords: { fr: ["PORTFOLIO", "IDEES", "IA", "PROJETS"], en: ["PORTFOLIO", "IDEAS", "AI", "PROJECTS"] },  // lettres A-Z, chiffres, espace, / - . ! ?
+  role: { fr: "Projets réalisés avec l'intelligence artificielle", en: "Projects made with artificial intelligence" },
+  location: { fr: "Danemark — Ouverte aux collaborations", en: "Denmark — Open to collaborations" },
+  intro: {
+    fr: "J'ai les idées, l'IA fait le travail technique. Je ne code pas et je ne dessine pas à la main : je décris ce que je veux, je guide et je choisis. Voici ce qui en est sorti.",
+    en: "I bring the ideas, AI does the technical work. I don't code or draw by hand: I describe what I want, I guide and I choose. Here is what came out of it."
+  },
+  aboutTitle: {
+    fr: "Mes idées, réalisées avec l'intelligence artificielle.",
+    en: "My ideas, brought to life with artificial intelligence."
+  },
+  aboutText: {
+    fr: "Tous les projets de ce portfolio ont été créés avec l'IA. Mon rôle : imaginer le projet, expliquer clairement à l'IA ce que j'attends, tester le résultat, demander des corrections et décider quand c'est prêt. Je n'écris pas le code moi-même, je dirige la création du début à la fin.",
+    en: "Every project in this portfolio was created with AI. My role: imagine the project, explain clearly to the AI what I expect, test the result, ask for changes and decide when it is ready. I don't write the code myself; I direct the creation from start to finish."
+  },
+  skills: [
+    { title: { fr: "Idées", en: "Ideas" }, items: { fr: "Concept, style, contenu", en: "Concept, style, content" } },
+    { title: { fr: "Direction", en: "Direction" }, items: { fr: "Guider l'IA, tester, corriger", en: "Guiding AI, testing, refining" } },
+    { title: { fr: "Outils IA", en: "AI tools" }, items: "Claude, Claude Code" },
+    { title: { fr: "Langues", en: "Languages" }, items: { fr: "Français, anglais", en: "French, English" } }
+  ],
+  stats: [
+    { value: "auto", label: { fr: "Projets réalisés avec l'IA", en: "Projects made with AI" } },   // "auto" = nombre de projets ci-dessous
+    { value: "100%", label: { fr: "Créé avec l'IA", en: "Made with AI" } },
+    { value: "0", label: { fr: "Ligne de code écrite à la main", en: "Lines of code written by hand" } },
+    { value: "2", label: { fr: "Langues : français et anglais", en: "Languages: French and English" } }
+  ],
+  email: "emma.rasmusssenn@gmail.com",
+  phone: "+45 50 38 13 30",
+  links: [
+    { label: "GitHub", url: "https://github.com/ukendtivoriansk" }
+  ]
+};
+
+/* Chaque catégorie : couleur de la carte + 2 couleurs et un motif pour l'illustration pixel.
+   Motifs disponibles : "crosses", "grid", "checker", "waves" */
+const CATEGORIES = {
+  web:      { label: { fr: "Site web", en: "Website" }, color: "#F04FE0", bg: "#F3ACF0", motif: "#FF5A36", pattern: "crosses" },
+  design:   { label: "Design",                          color: "#1FAE78", bg: "#1FAE78", motif: "#2370E8", pattern: "grid" },
+  branding: { label: { fr: "Identité", en: "Branding" }, color: "#F5B800", bg: "#F5B800", motif: "#FF5A36", pattern: "waves" },
+  app:      { label: { fr: "Appli", en: "App" },         color: "#A98BF7", bg: "#A98BF7", motif: "#2370E8", pattern: "checker" }
+};
+/* Icônes pixel disponibles pour "icon" : house, chair, person, computer, heart, eye, star, pencil */
+
+const PROJECTS = [
+  {
+    title: "RASTER/27",
+    category: "web",
+    icon: "computer",
+    year: "2026",
+    summary: {
+      fr: "Site d'une conférence imaginaire de trois jours sur les pixels, la typographie et les interfaces.",
+      en: "Website for an imaginary three-day conference about pixels, typography and interfaces."
+    },
+    description: {
+      fr: [
+        "Site complet pour un événement imaginaire à Rotterdam : programme filtrable, pages intervenants, plan du lieu et billetterie.",
+        "J'ai décrit l'ambiance et les pages voulues, puis l'IA a créé la typographie en pixels, les animations et un mur d'affiches qui change tout seul."
+      ],
+      en: [
+        "A complete website for an imaginary event in Rotterdam: filterable schedule, speaker pages, venue map and ticketing.",
+        "I described the mood and the pages I wanted, then AI created the pixel typography, the animations and a poster wall that changes on its own."
+      ]
+    },
+    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
+    tools: "Claude",
+    link: "",
+    image: "",
+    gallery: []
+  },
+  {
+    title: { fr: "Ce portfolio", en: "This portfolio" },
+    category: "web",
+    icon: "star",
+    year: "2026",
+    summary: {
+      fr: "Le site que vous regardez, en français et en anglais, créé en dialoguant avec l'IA.",
+      en: "The site you are looking at, in French and English, created by talking with AI."
+    },
+    description: {
+      fr: [
+        "Je voulais un portfolio coloré, inspiré des pixels, pour montrer mes projets réalisés avec l'IA.",
+        "J'ai donné mes idées, mes textes et mes exemples préférés. L'IA a écrit tout le code ; j'ai testé, demandé des changements et validé chaque étape."
+      ],
+      en: [
+        "I wanted a colourful, pixel-inspired portfolio to show my projects made with AI.",
+        "I gave my ideas, my texts and examples I liked. AI wrote all the code; I tested it, asked for changes and approved every step."
+      ]
+    },
+    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
+    tools: "Claude, Claude Code",
+    link: "https://ukendtivoriansk.github.io/project_porfolio/",
+    image: "",
+    gallery: []
+  },
+  {
+    title: { fr: "[À REMPLACER] Projet trois", en: "[TO REPLACE] Project three" },
+    category: "design",
+    icon: "eye",
+    year: "2026",
+    summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
+    description: {
+      fr: ["[À REMPLACER] Ce que vous vouliez faire, ce que vous avez demandé à l'IA et le résultat obtenu."],
+      en: ["[TO REPLACE] What you wanted to make, what you asked the AI and the result you got."]
+    },
+    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
+    tools: "[À REMPLACER]", link: "", image: "", gallery: []
+  },
+  {
+    title: { fr: "[À REMPLACER] Projet quatre", en: "[TO REPLACE] Project four" },
+    category: "app",
+    icon: "person",
+    year: "2026",
+    summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
+    description: {
+      fr: ["[À REMPLACER] Ce que vous vouliez faire, ce que vous avez demandé à l'IA et le résultat obtenu."],
+      en: ["[TO REPLACE] What you wanted to make, what you asked the AI and the result you got."]
+    },
+    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
+    tools: "[À REMPLACER]", link: "", image: "", gallery: []
+  },
+  {
+    title: { fr: "[À REMPLACER] Projet cinq", en: "[TO REPLACE] Project five" },
+    category: "branding",
+    icon: "heart",
+    year: "2026",
+    summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
+    description: {
+      fr: ["[À REMPLACER] Ce que vous vouliez faire, ce que vous avez demandé à l'IA et le résultat obtenu."],
+      en: ["[TO REPLACE] What you wanted to make, what you asked the AI and the result you got."]
+    },
+    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
+    tools: "[À REMPLACER]", link: "", image: "", gallery: []
+  }
+];
+
+/* Textes fixes de l'interface (boutons, titres de sections) */
+const UI = {
+  fr: {
+    navAbout: "À propos", navProjects: "Projets", navContact: "Contact", navAria: "Navigation principale",
+    motion: "Animation", langBtn: "EN", langAria: "Read this site in English",
+    cta: "Voir les projets ↓", aboutLabel: "(01) À propos", statsLabel: "(02) En chiffres",
+    projLabel: "(03) Projets", projTitle: "Projets", filterAria: "Filtrer par catégorie",
+    all: "Tout", one: "projet", many: "projets", empty: "Aucun projet dans cette catégorie pour l'instant.",
+    contactLabel: "(04) Contact", contactTitle: "On en<br>parle ?", madeWith: "Site réalisé avec l'IA", toTop: "(Haut de page)",
+    close: "(Fermer ✕)", role: "Rôle", tools: "Outils", year: "Année", view: "Voir en ligne ↗"
+  },
+  en: {
+    navAbout: "About", navProjects: "Projects", navContact: "Contact", navAria: "Main navigation",
+    motion: "Motion", langBtn: "FR", langAria: "Lire ce site en français",
+    cta: "See the projects ↓", aboutLabel: "(01) About", statsLabel: "(02) In numbers",
+    projLabel: "(03) Projects", projTitle: "Projects", filterAria: "Filter by category",
+    all: "All", one: "project", many: "projects", empty: "No project in this category yet.",
+    contactLabel: "(04) Contact", contactTitle: "Let's<br>talk?", madeWith: "Site made with AI", toTop: "(Back to top)",
+    close: "(Close ✕)", role: "Role", tools: "Tools", year: "Year", view: "View online ↗"
+  }
+};
+/* ===================== Fin de la zone à modifier ===================== */
+
+(function () {
+  "use strict";
+  const INK = "#0A0A0A", SODIUM = "#F3ACF0", PAPER = "#FFFFFF";
+  const ACCENTS = Object.values(CATEGORIES).map(c => c.color);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let motionOn = !reduced && localStorage.getItem("pf-motion") !== "off";
+  const $ = id => document.getElementById(id);
+  /* ---------- Language (fr / en) ---------- */
+  const qLang = new URLSearchParams(location.search).get("lang");
+  let lang = ["fr", "en"].includes(qLang) ? qLang : localStorage.getItem("pf-lang") || ((navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
+  if (!UI[lang]) lang = "fr";
+  const tx = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ?? v.fr) : v;
+  const T = k => UI[lang][k];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  /* ---------- 5x7 bitmap font ---------- */
+  const F = {
+    A:["01110","10001","10001","11111","10001","10001","10001"],B:["11110","10001","10001","11110","10001","10001","11110"],
+    C:["01111","10000","10000","10000","10000","10000","01111"],D:["11110","10001","10001","10001","10001","10001","11110"],
+    E:["11111","10000","10000","11110","10000","10000","11111"],F:["11111","10000","10000","11110","10000","10000","10000"],
+    G:["01111","10000","10000","10011","10001","10001","01111"],H:["10001","10001","10001","11111","10001","10001","10001"],
+    I:["111","010","010","010","010","010","111"],J:["00111","00001","00001","00001","10001","10001","01110"],
+    K:["10001","10010","10100","11000","10100","10010","10001"],L:["10000","10000","10000","10000","10000","10000","11111"],
+    M:["10001","11011","10101","10101","10001","10001","10001"],N:["10001","11001","10101","10011","10001","10001","10001"],
+    O:["01110","10001","10001","10001","10001","10001","01110"],P:["11110","10001","10001","11110","10000","10000","10000"],
+    Q:["01110","10001","10001","10001","10101","10010","01101"],R:["11110","10001","10001","11110","10100","10010","10001"],
+    S:["01111","10000","10000","01110","00001","00001","11110"],T:["11111","00100","00100","00100","00100","00100","00100"],
+    U:["10001","10001","10001","10001","10001","10001","01110"],V:["10001","10001","10001","10001","10001","01010","00100"],
+    W:["10001","10001","10001","10101","10101","10101","01010"],X:["10001","10001","01010","00100","01010","10001","10001"],
+    Y:["10001","10001","01010","00100","00100","00100","00100"],Z:["11111","00001","00010","00100","01000","10000","11111"],
+    0:["01110","10011","10101","10101","10101","11001","01110"],1:["010","110","010","010","010","010","111"],
+    2:["01110","10001","00001","00110","01000","10000","11111"],3:["11110","00001","00001","01110","00001","00001","11110"],
+    4:["00010","00110","01010","10010","11111","00010","00010"],5:["11111","10000","11110","00001","00001","10001","01110"],
+    6:["01110","10000","10000","11110","10001","10001","01110"],7:["11111","00001","00010","00100","01000","01000","01000"],
+    8:["01110","10001","10001","01110","10001","10001","01110"],9:["01110","10001","10001","01111","00001","00001","01110"],
+    " ":["000","000","000","000","000","000","000"],"/":["00001","00010","00010","00100","01000","01000","10000"],
+    "-":["0000","0000","0000","1111","0000","0000","0000"],".":["0","0","0","0","0","0","1"],
+    "!":["1","1","1","1","1","0","1"],"?":["01110","10001","00001","00110","00100","00000","00100"],
+    "%":["11001","11010","00010","00100","01000","01011","10011"],"+":["00000","00100","00100","11111","00100","00100","00000"]
+  };
+  const norm = s => s.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function layout(lines) {
+    const cells = []; let w = 0, y0 = 0;
+    lines.forEach((str, li) => {
+      let x = 0; const s = norm(str);
+      for (let i = 0; i < s.length; i++) {
+        const g = F[s[i]] || F[" "];
+        g.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === "1") cells.push({ x: x + c, y: y0 + r }); });
+        x += g[0].length + (i < s.length - 1 ? 1 : 0);
+      }
+      w = Math.max(w, x); y0 += 7 + (li < lines.length - 1 ? 3 : 0);
+    });
+    return { cells, w, h: y0 };
+  }
+  function bitmapSVG(str, h) {
+    const L = layout([str]);
+    const rects = L.cells.map(c => `<rect x="${c.x}" y="${c.y}" width="1.02" height="1.02"/>`).join("");
+    return `<svg viewBox="0 0 ${L.w} 7" style="height:${h}px" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+  }
+
+  /* ---------- Fill content ---------- */
+  function fillContent() {
+    document.documentElement.lang = lang;
+    document.title = "Portfolio — " + PROFILE.name;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = T(el.dataset.i18nHtml); });
+    $("nav").setAttribute("aria-label", T("navAria"));
+    $("filters").setAttribute("aria-label", T("filterAria"));
+    $("lang-btn").textContent = T("langBtn"); $("lang-btn").lang = lang === "fr" ? "en" : "fr";
+    $("lang-btn").setAttribute("aria-label", T("langAria"));
+    $("logo").querySelector("span").textContent = PROFILE.shortName || PROFILE.name;
+    $("hero-canvas").setAttribute("aria-label", "Portfolio — " + PROFILE.name);
+    $("hero-role").textContent = tx(PROFILE.role);
+    $("hero-loc").textContent = tx(PROFILE.location);
+    $("hero-intro").textContent = tx(PROFILE.intro);
+    $("about-title").textContent = tx(PROFILE.aboutTitle);
+    $("about-text").textContent = tx(PROFILE.aboutText);
+    $("skills").innerHTML = PROFILE.skills.map(s => `<li><b>${esc(tx(s.title))}</b>${esc(tx(s.items))}</li>`).join("");
+    $("stats").innerHTML = PROFILE.stats.map(s => { const v = s.value === "auto" ? String(PROJECTS.length) : s.value;
+      return `<div class="stat reveal">${bitmapSVG(v, 56)}<p class="t-small">${esc(tx(s.label))}</p><span style="position:absolute;clip:rect(0 0 0 0)">${esc(v)}</span></div>`; }).join("");
+    $("mail").textContent = PROFILE.email; $("mail").href = "mailto:" + PROFILE.email;
+    $("phone").textContent = PROFILE.phone; $("phone").href = "tel:" + PROFILE.phone.replace(/[^+\d]/g, "");
+    $("links").innerHTML = PROFILE.links.map(l => `<a class="u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(tx(l.label))} ↗</a>`).join("");
+    const bandTxt = tx(PROFILE.band).map(w => `<span>${esc(w)} ✦</span>`).join("");
+    $("band").innerHTML = bandTxt + bandTxt;
+    $("copy").textContent = "© " + new Date().getFullYear() + " " + PROFILE.name;
+  }
+
+  /* ---------- Pixel icon tiles ---------- */
+  const ICONS = {
+    house:["........##......",".......####.....","......######....",".....########...","....##########..","...############.","..##############","..##############","..#####....#####","..#####....#####","..#####....#####","..#####....#####","..#####....#####","..#####....#####","..#####....#####","..#####....#####"],
+    chair:["..############..",".##############.",".##..#..#..#.##.",".##..#..#..#.##.",".##..#..#..#.##.",".##..#..#..#.##.",".##############.",".##############.",".##############.",".##...######.##.",".##...##..##.##.",".##...##..##.##.",".##...##..##.##.",".##.......##.##.",".##.......##.##.",".##.......##.##."],
+    person:["....########....","...##########...","...##########...","...###.##.###...","...##########...","...###....###...","....########....",".....######.....","......####......","...##########...","..############..",".##############.",".##############.",".##############.",".##############.",".##############."],
+    computer:["################","################","##............##","##..##....##..##","##..##....##..##","##............##","##..########..##","##............##","################","################","......####......","......####......","...##########...",".##############.",".##############.",".##############."],
+    heart:["................","..####....####..",".######..######.","################","################","################","################",".##############.","..############..","...##########...","....########....",".....######.....","......####......",".......##.......","................","................"],
+    eye:["................","................","................",".....######.....","...##########...","..####....####..",".####..##..####.","####..####..####","####..####..####",".####..##..####.","..####....####..","...##########...",".....######.....","................","................","................"],
+    star:[".......##.......",".......##.......","......####......","......####......","################",".##############.","..############..","...##########...","....########....","....###..###....","...###....###...","...##......##...","..##........##..","................","................","................"],
+    pencil:["............###.","...........#####","..........######",".........######.","........######..",".......######...","......######....",".....######.....","....######......","...######.......","..######........","..#####.........","..####..........","..###...........","................","................"]
+  };
+  function patternOn(kind, x, y, ph) {
+    const X = x + ph;
+    switch (kind) {
+      case "grid": { const gx = ((X % 6) + 6) % 6, gy = y % 6; return gx === 0 || gy === 0 || (gx > 1 && gx < 4 && gy > 1 && gy < 4 && ((x + y) >> 1) % 2 === 0); }
+      case "checker": return (((X >> 1) + (y >> 1)) % 2 === 0) !== ((x * 7 + y * 3) % 11 === 0);
+      case "waves": { const k = ((X + Math.round(2 * Math.sin(y / 2.2))) % 8 + 8) % 8; return k < 2 || (k === 5 && y % 3 === 0); }
+      default: { const cx = ((X + (Math.floor(y / 7) % 2) * 3) % 7 + 7) % 7, cy = y % 7; return (cx === 3 && cy >= 2 && cy <= 4) || (cy === 3 && cx >= 2 && cx <= 4) || (cx === 3 && cy === 1 && (x + y) % 3 === 0); }
+    }
+  }
+  function drawTile(canvas, p, wide, ph) {
+    const cat = CATEGORIES[p.category] || { bg: SODIUM, motif: INK, pattern: "crosses" };
+    const cols = wide ? 48 : 20, rows = 20;
+    canvas.width = cols; canvas.height = rows;
+    const ctx = canvas.getContext("2d");
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      ctx.fillStyle = patternOn(cat.pattern, x, y, ph || 0) ? cat.motif : cat.bg;
+      ctx.fillRect(x, y, 1, 1);
+    }
+    const icon = ICONS[p.icon] || ICONS.house;
+    const ox = wide ? Math.floor(cols / 2) - 8 : 2, oy = rows - icon.length;
+    ctx.fillStyle = INK;
+    icon.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === "#") ctx.fillRect(ox + c, oy + r, 1, 1); });
+    // small accent pixels in the icon (like the reference door/eyes)
+    if (p.icon === "house") { ctx.fillStyle = cat.motif; ctx.fillRect(ox + 7, oy + 8, 4, 1); }
+    if (p.icon === "eye") { ctx.fillStyle = cat.motif; ctx.fillRect(ox + 7, oy + 7, 2, 2); }
+  }
+  function coverHTML(p, i, wide) {
+    return p.image ? `<img src="${esc(p.image)}" alt="${esc(tx(p.title))}" loading="lazy">` : `<canvas data-i="${i}" data-wide="${wide ? 1 : 0}" aria-hidden="true"></canvas>`;
+  }
+  function paintCovers(root) { root.querySelectorAll("canvas[data-i]").forEach(c => drawTile(c, PROJECTS[+c.dataset.i], c.dataset.wide === "1", 0)); }
+  // animate the motif while hovering a card
+  let hoverTimer = 0;
+  document.addEventListener("pointerover", e => {
+    const card = e.target.closest(".card"); if (!card || card.dataset.anim) return;
+    const cv = card.querySelector("canvas[data-i]"); if (!cv || !motionOn) return;
+    card.dataset.anim = "1"; let ph = 0;
+    clearInterval(hoverTimer);
+    hoverTimer = setInterval(() => drawTile(cv, PROJECTS[+cv.dataset.i], false, ++ph), 110);
+    card.addEventListener("pointerleave", () => { clearInterval(hoverTimer); delete card.dataset.anim; drawTile(cv, PROJECTS[+cv.dataset.i], false, 0); }, { once: true });
+  });
+  const ARROW = `<svg class="arrow" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="4" y="1" width="7" height="2"/><rect x="9" y="1" width="2" height="7"/><rect x="7" y="3" width="2" height="2"/><rect x="5" y="5" width="2" height="2"/><rect x="3" y="7" width="2" height="2"/><rect x="1" y="9" width="2" height="2"/></svg>`;
+
+  /* ---------- Filters + grid ---------- */
+  let filter = "all";
+  function renderFilters() {
+    const used = [...new Set(PROJECTS.map(p => p.category))];
+    const opts = [["all", T("all"), null], ...used.map(k => [k, tx((CATEGORIES[k] || { label: k }).label), (CATEGORIES[k] || {}).color])];
+    $("filters").innerHTML = opts.map(([k, l, c]) => `<button class="chip" data-f="${esc(k)}" aria-pressed="${k === filter}"${k === filter && c ? ` style="background:${c};color:${INK};border-color:${INK}"` : ""}>${c ? `<span class="sw" style="background:${c}"></span>` : ""}${esc(l)}</button>`).join("");
+  }
+  function renderGrid() {
+    const list = PROJECTS.map((p, i) => [p, i]).filter(([p]) => filter === "all" || p.category === filter);
+    $("count").textContent = `(${String(list.length).padStart(2, "0")}) ${list.length > 1 ? T("many") : T("one")}`;
+    $("proj-grid").innerHTML = list.length ? list.map(([p, i], k) => {
+      const cat = CATEGORIES[p.category] || { label: p.category, color: PAPER };
+      const feat = k === 0 && list.length > 2;
+      return `<button class="card reveal${feat ? " feat" : ""}" data-open="${i}" style="--card:${cat.color}">
+        ${feat ? `<div class="tile">${coverHTML(p, i, false)}</div>` : ""}
+        <div class="card-body">
+          <div class="card-top"><h3>${esc(tx(p.title))}</h3>${ARROW}</div>
+          ${feat ? `<p class="t-lead" style="max-width:24ch">${esc(tx(p.summary))}</p>` : ""}
+          <div class="card-foot t-micro"><span class="tag">${esc(tx(cat.label))}</span><span>${esc(p.year)}</span></div>
+        </div>
+        ${feat ? "" : `<div class="tile">${coverHTML(p, i, false)}</div>`}
+        ${feat ? "" : `<div class="card-body" style="flex:0;padding-top:12px"><p class="t-small">${esc(tx(p.summary))}</p></div>`}
+      </button>`;
+    }).join("") : `<p class="empty t-lead">${esc(T("empty"))}</p>`;
+    paintCovers($("proj-grid")); observeReveals();
+  }
+  $("filters").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    filter = b.dataset.f; renderFilters(); renderGrid();
+  });
+
+  /* ---------- Modal ---------- */
+  let lastFocus = null, current = -1;
+  function fillModal(i) {
+    const p = PROJECTS[i];
+    const cat = CATEGORIES[p.category] || { label: p.category, color: PAPER };
+      $("m-idx").textContent = `(${String(i + 1).padStart(2, "0")}/${String(PROJECTS.length).padStart(2, "0")}) ${tx(p.title)}`;
+      $("m-cover").innerHTML = coverHTML(p, i, true); $("modal").style.setProperty("--card", cat.color); paintCovers($("m-cover"));
+      $("m-cat").innerHTML = `<span class="tag" style="background:${cat.color};color:#0A0A0A">${esc(tx(cat.label))}</span> — ${esc(p.year)}`;
+      $("m-title").textContent = tx(p.title);
+      $("m-facts").innerHTML = [[T("role"), tx(p.role)], [T("tools"), tx(p.tools)], [T("year"), p.year]].filter(f => f[1]).map(f => `<div><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join("");
+      $("m-link").innerHTML = p.link ? `<a class="btn t-small" href="${esc(p.link)}" target="_blank" rel="noopener"><span>${esc(T("view"))}</span></a>` : "";
+      const dd = tx(p.description), d = Array.isArray(dd) ? dd : [dd || tx(p.summary)];
+      $("m-desc").innerHTML = d.map(x => `<p>${esc(x)}</p>`).join("");
+      $("m-gallery").innerHTML = (p.gallery || []).map(src => `<img src="${esc(src)}" alt="${esc(tx(p.title))}" loading="lazy">`).join("");
+  }
+  function openProject(i) {
+    if (!PROJECTS[i]) return;
+    lastFocus = document.activeElement;
+    wipe(() => {
+      current = i; fillModal(i);
+      $("modal").classList.add("open"); $("modal").scrollTop = 0;
+      document.documentElement.classList.add("modal-open");
+      history.replaceState(null, "", "#projet-" + (i + 1));
+      $("m-close").focus();
+    });
+  }
+  function closeProject() {
+    current = -1; $("modal").classList.remove("open"); document.documentElement.classList.remove("modal-open");
+    history.replaceState(null, "", "#projets");
+    if (lastFocus) lastFocus.focus();
+  }
+  $("proj-grid").addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) openProject(+c.dataset.open); });
+  $("m-close").addEventListener("click", closeProject);
+  document.addEventListener("keydown", e => {
+    if (!$("modal").classList.contains("open")) return;
+    if (e.key === "Escape") closeProject();
+    if (e.key === "Tab") { // simple focus trap
+      const f = [...$("modal").querySelectorAll("a[href],button")]; const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- Pixel wipe transition ---------- */
+  function wipe(done) {
+    const cv = $("wipe");
+    if (!motionOn) { done(); return; }
+    const ctx = cv.getContext("2d"), size = 32;
+    const W = Math.ceil(innerWidth / size), H = Math.ceil(innerHeight / size);
+    cv.width = W; cv.height = H; cv.style.display = "block"; cv.style.imageRendering = "pixelated";
+    const order = [...Array(W * H).keys()].map(k => [k, (k % W) / W + Math.random() * 0.5]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+    const t0 = performance.now(), dur = 260; let swapped = false;
+    (function step(now) {
+      const t = (now - t0) / dur;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = INK;
+      const n = t < 1 ? Math.floor(order.length * t) : t < 2 ? order.length - Math.floor(order.length * (t - 1)) : 0;
+      const from = t < 1 ? 0 : order.length - n;
+      for (let k = from; k < from + n; k++) ctx.fillRect(order[k] % W, Math.floor(order[k] / W), 1, 1);
+      if (t >= 1 && !swapped) { swapped = true; done(); }
+      if (t < 2) requestAnimationFrame(step); else cv.style.display = "none";
+    })(t0);
+  }
+
+  /* ---------- Hero particle text ---------- */
+  function initHero() {
+    const cv = $("hero-canvas"), ctx = cv.getContext("2d");
+    let W = 0, H = 0, dpr = 1, idx = 0, parts = [], t0 = 0, cols = 46, rows = 9, mobile = false;
+    let mx = -1e4, my = -1e4, raf = 0;
+    const target = i => {
+      const words = tx(PROFILE.heroWords), word = words[i % words.length];
+      let L = layout([word]);
+      if (mobile && L.w > 27) { const half = Math.ceil(word.length / 2); L = layout([word.slice(0, half), word.slice(half)]); }
+      return L;
+    };
+    function size() {
+      const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mobile = innerWidth < 768;
+      // grid sized to fit the widest word, with square cells
+      cols = 0; rows = 0;
+      tx(PROFILE.heroWords).forEach((w, k) => { const L = target(k); cols = Math.max(cols, L.w); rows = Math.max(rows, L.h); });
+      cols += 1; rows += 2;
+      cv.style.aspectRatio = cols + " / " + rows;
+      const r2 = cv.getBoundingClientRect(); W = r2.width; H = r2.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function build(fromRandom) {
+      const L = target(idx), old = parts, ox = 0, oy = Math.floor((rows - L.h) / 2);
+      const n = fromRandom ? L.cells.length : Math.max(old.length, L.cells.length);
+      parts = [];
+      for (let k = 0; k < n; k++) {
+        const d = L.cells[k % L.cells.length], s = fromRandom ? { x: Math.random() * cols, y: Math.random() * rows } : old[k % old.length];
+        parts.push({ sx: s.x, sy: s.y, tx: d.x + ox, ty: d.y + oy, x: s.x, y: s.y, dl: (d.x / cols) * 300 + (fromRandom ? Math.random() * 300 : 0), c: Math.random() < 0.1 ? ACCENTS[k % ACCENTS.length] : INK });
+      }
+      t0 = performance.now();
+    }
+    function draw(now) {
+      const cw = W / cols, ch = H / rows;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of parts) {
+        let t = Math.min(1, Math.max(0, (now - t0 - p.dl) / 900)); t = 1 - Math.pow(1 - t, 3);
+        let x = p.sx + (p.tx - p.sx) * t, y = p.sy + (p.ty - p.sy) * t;
+        const dx = x * cw - mx, dy = y * ch - my, dist = Math.hypot(dx, dy);
+        if (dist < 90) { const f = (90 - dist) / 90; x += dx / dist * f * 1.6 || 0; y += dy / dist * f * 1.6 || 0; }
+        p.x = x; p.y = y;
+        ctx.fillStyle = t < 1 ? p.c : INK;
+        const x0 = Math.round(x * cw), y0 = Math.round(y * ch);
+        ctx.fillRect(x0, y0, Math.round((x + 1) * cw) - x0, Math.round((y + 1) * ch) - y0);
+      }
+    }
+    function loop(now) { draw(now); raf = requestAnimationFrame(loop); }
+    let timer = 0;
+    function next() { idx++; build(false); }
+    function start() {
+      cancelAnimationFrame(raf); clearInterval(timer);
+      if (motionOn) { raf = requestAnimationFrame(loop); timer = setInterval(next, 3200); }
+      else { idx = 0; build(false); t0 = -1e5; draw(performance.now()); }
+    }
+    size(); build(motionOn);
+    cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    cv.addEventListener("pointerleave", () => { mx = my = -1e4; });
+    cv.addEventListener("click", () => { if (motionOn) { clearInterval(timer); next(); timer = setInterval(next, 3200); } });
+    addEventListener("resize", () => { size(); build(false); t0 = -1e5; if (!motionOn) draw(performance.now()); });
+    start.relayout = () => { size(); idx = 0; build(false); if (!motionOn) { t0 = -1e5; draw(performance.now()); } };
+    return start;
+  }
+  const restartHero = initHero();
+
+  /* ---------- Cursor pixel trail ---------- */
+  const trail = $("trail"), tctx = trail.getContext("2d"); let dots = [], trailRaf = 0;
+  function sizeTrail() { trail.width = innerWidth; trail.height = innerHeight; }
+  sizeTrail(); addEventListener("resize", sizeTrail);
+  addEventListener("pointermove", e => {
+    if (!motionOn || e.pointerType !== "mouse") return;
+    dots.push({ x: Math.floor(e.clientX / 8) * 8, y: Math.floor(e.clientY / 8) * 8, t: performance.now(), c: ACCENTS[Math.floor(Math.random() * ACCENTS.length)] });
+    if (!trailRaf) trailRaf = requestAnimationFrame(tickTrail);
+  });
+  function tickTrail(now) {
+    tctx.clearRect(0, 0, trail.width, trail.height);
+    dots = dots.filter(d => now - d.t < 400);
+    for (const d of dots) { tctx.globalAlpha = 1 - (now - d.t) / 400; tctx.fillStyle = d.c; tctx.fillRect(d.x, d.y, 8, 8); }
+    tctx.globalAlpha = 1;
+    trailRaf = dots.length ? requestAnimationFrame(tickTrail) : 0;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  function observeReveals() { document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el)); }
+
+  /* ---------- Header surface follows sections ---------- */
+  const header = $("header");
+  const secs = [...document.querySelectorAll("main > section")];
+  addEventListener("scroll", () => {
+    const y = header.offsetHeight / 2;
+    const s = secs.find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    if (s) header.dataset.surface = s.dataset.surface;
+  }, { passive: true });
+
+  /* ---------- Motion toggle ---------- */
+  function applyMotion() {
+    document.documentElement.classList.toggle("motion-on", motionOn);
+    $("motion-btn").setAttribute("aria-pressed", motionOn);
+    $("motion-btn").textContent = `(${T("motion")}${lang === "fr" ? " : " : ": "}${motionOn ? "on" : "off"})`;
+  }
+  $("motion-btn").addEventListener("click", () => { motionOn = !motionOn; localStorage.setItem("pf-motion", motionOn ? "on" : "off"); applyMotion(); restartHero(); });
+
+  $("lang-btn").addEventListener("click", () => {
+    lang = lang === "fr" ? "en" : "fr"; localStorage.setItem("pf-lang", lang);
+    const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u);
+    fillContent(); applyMotion(); renderFilters(); renderGrid(); restartHero.relayout();
+    if (current >= 0) fillModal(current);
+  });
+
+  fillContent(); applyMotion(); renderFilters(); renderGrid(); restartHero(); observeReveals();
+  const m = location.hash.match(/^#projet-(\d+)$/); if (m) openProject(+m[1] - 1);
+})();
+</script>
+</body>
+</html>
