@@ -323,6 +323,35 @@ const CATEGORIES = {
 
 const PROJECTS = [
   {
+    title: { fr: "Coupons marketing", en: "Marketing vouchers" },
+    category: "app",
+    icon: "pencil",
+    year: "2026",
+    summary: {
+      fr: "Une application web qui crée et suit les codes promo d'une équipe marketing, avec un assistant IA.",
+      en: "A web app that creates and tracks a marketing team's discount codes, with an AI assistant."
+    },
+    description: {
+      fr: [
+        "Au travail, nos codes promo étaient gérés à la main dans une grande Google Sheet : long, et source d'erreurs (codes en double, dates oubliées, mauvais pays).",
+        "J'ai fait construire avec l'IA une application web reliée à cette feuille : tableau de bord des campagnes, création des codes en un clic (code unique par client ou code partagé), vérifications automatiques, import et export Excel, historique de qui a créé quoi.",
+        "Un assistant IA (Google Gemini) remplit le formulaire à partir d'une simple phrase, par exemple « 20 % pour Noël en email, Danemark et Suède, 500 codes uniques ». L'application existe en français et en anglais.",
+        "La démo en ligne utilise des données fictives et se remet à zéro chaque nuit. Elle est protégée par un code d'accès : écrivez-moi pour l'obtenir."
+      ],
+      en: [
+        "At work, our discount codes were managed by hand in a large Google Sheet: slow, and prone to mistakes (duplicate codes, forgotten dates, wrong countries).",
+        "I used AI to build a web app connected to that sheet: a campaign dashboard, one-click code creation (a unique code per customer or one shared code), automatic checks, Excel import and export, and a history of who created what.",
+        "An AI assistant (Google Gemini) fills in the form from a single sentence, such as \"20% for Christmas by email, Denmark and Sweden, 500 unique codes\". The app is available in French and English.",
+        "The online demo uses sample data and resets every night. It is protected by an access code: contact me to get one."
+      ]
+    },
+    role: { fr: "Idée, besoins et tests, réalisé avec l'IA", en: "Idea, requirements and testing, made with AI" },
+    tools: "Google Apps Script, Google Sheets, Gemini, Claude Code",
+    link: "https://script.google.com/macros/s/AKfycbwT_mbFj6zmhj0aVunv7ZLYHmpKO4BW5M7v8gA0W3URJUL0uSkSmysAkcx5ksYcyjGm/exec",
+    image: "",
+    gallery: ["images/coupons-dashboard.png", "images/coupons-ai-assistant.png", "images/coupons-access.png"]
+  },
+  {
     title: "RASTER/27",
     category: "web",
     icon: "computer",
@@ -376,19 +405,6 @@ const PROJECTS = [
     title: { fr: "[À REMPLACER] Projet trois", en: "[TO REPLACE] Project three" },
     category: "design",
     icon: "eye",
-    year: "2026",
-    summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
-    description: {
-      fr: ["[À REMPLACER] Ce que vous vouliez faire, ce que vous avez demandé à l'IA et le résultat obtenu."],
-      en: ["[TO REPLACE] What you wanted to make, what you asked the AI and the result you got."]
-    },
-    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
-    tools: "[À REMPLACER]", link: "", image: "", gallery: []
-  },
-  {
-    title: { fr: "[À REMPLACER] Projet quatre", en: "[TO REPLACE] Project four" },
-    category: "app",
-    icon: "person",
     year: "2026",
     summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
     description: {
