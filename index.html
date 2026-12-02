@@ -307,7 +307,8 @@ const PROFILE = {
   email: "emma.rasmusssenn@gmail.com",
   phone: "+45 50 38 13 30",
   links: [
-    { label: "GitHub", url: "https://github.com/ukendtivoriansk" }
+    { label: "GitHub", url: "https://github.com/ukendtivoriansk" },
+    { label: "Tableau Public", url: "https://public.tableau.com/app/profile/djetti/vizzes" }
   ]
 };
 
@@ -317,7 +318,8 @@ const CATEGORIES = {
   web:      { label: { fr: "Site web", en: "Website" }, color: "#F04FE0", bg: "#F3ACF0", motif: "#FF5A36", pattern: "crosses" },
   design:   { label: "Design",                          color: "#1FAE78", bg: "#1FAE78", motif: "#2370E8", pattern: "grid" },
   branding: { label: { fr: "Identité", en: "Branding" }, color: "#F5B800", bg: "#F5B800", motif: "#FF5A36", pattern: "waves" },
-  app:      { label: { fr: "Appli", en: "App" },         color: "#A98BF7", bg: "#A98BF7", motif: "#2370E8", pattern: "checker" }
+  app:      { label: { fr: "Appli", en: "App" },         color: "#A98BF7", bg: "#A98BF7", motif: "#2370E8", pattern: "checker" },
+  data:     { label: { fr: "Données", en: "Data" },       color: "#FF5A36", bg: "#FF5A36", motif: "#F5B800", pattern: "grid" }
 };
 /* Icônes pixel disponibles pour "icon" : house, chair, person, computer, heart, eye, star, pencil */
 
@@ -410,17 +412,29 @@ const PROJECTS = [
     gallery: ["images/portfolio-accueil.png", "images/portfolio-projets.png", "images/portfolio-detail.png"]
   },
   {
-    title: { fr: "[À REMPLACER] Projet trois", en: "[TO REPLACE] Project three" },
-    category: "design",
+    title: { fr: "Portfolio Tableau", en: "Tableau portfolio" },
+    category: "data",
     icon: "eye",
     year: "2026",
-    summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
-    description: {
-      fr: ["[À REMPLACER] Ce que vous vouliez faire, ce que vous avez demandé à l'IA et le résultat obtenu."],
-      en: ["[TO REPLACE] What you wanted to make, what you asked the AI and the result you got."]
+    summary: {
+      fr: "Mes visualisations de données publiées sur Tableau Public : des tableaux de bord interactifs à explorer.",
+      en: "My data visualisations published on Tableau Public: interactive dashboards to explore."
     },
-    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
-    tools: "[À REMPLACER]", link: "", image: "", gallery: []
+    description: {
+      fr: [
+        "Tableau est un outil qui transforme des données (des chiffres, des listes) en graphiques et en tableaux de bord interactifs.",
+        "Sur mon profil Tableau Public, vous trouverez l'ensemble de mes visualisations. Cliquez sur « Voir en ligne » pour les explorer."
+      ],
+      en: [
+        "Tableau is a tool that turns data (numbers, lists) into charts and interactive dashboards.",
+        "My Tableau Public profile gathers all my visualisations. Click \"View online\" to explore them."
+      ]
+    },
+    role: { fr: "Analyse et visualisation de données", en: "Data analysis and visualisation" },
+    tools: "Tableau Public",
+    link: "https://public.tableau.com/app/profile/djetti/vizzes",
+    image: "",
+    gallery: []
   },
   {
     title: { fr: "[À REMPLACER] Projet cinq", en: "[TO REPLACE] Project five" },
