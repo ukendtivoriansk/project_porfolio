@@ -276,33 +276,32 @@ html:not(.motion-on) .reveal{opacity:1;transform:none}
 const PROFILE = {
   name: "Emmanuela Grace Djetti Rasmussen",
   shortName: "Emmanuela Grace",   // version courte affichée en haut à gauche
-  band: { fr: ["Idées", "IA", "Design", "Projets"], en: ["Ideas", "AI", "Design", "Projects"] },   // bandeau défilant rouge
-  heroWords: { fr: ["PORTFOLIO", "IDEES", "IA", "PROJETS"], en: ["PORTFOLIO", "IDEAS", "AI", "PROJECTS"] },  // lettres A-Z, chiffres, espace, / - . ! ?
-  role: { fr: "Projets réalisés avec l'intelligence artificielle", en: "Projects made with artificial intelligence" },
-  location: { fr: "Danemark — Ouverte aux collaborations", en: "Denmark — Open to collaborations" },
+  band: { fr: ["Idées", "Marketing", "Data", "IA"], en: ["Ideas", "Marketing", "Data", "AI"] },   // bandeau défilant rouge
+  heroWords: { fr: ["PORTFOLIO", "MARKETING", "DATA", "IA"], en: ["PORTFOLIO", "MARKETING", "DATA", "AI"] },  // lettres A-Z, chiffres, espace, / - . ! ?
+  role: { fr: "Marketing digital, data et IA", en: "Digital marketing, data and AI" },
+  location: { fr: "Danemark · Ouverte aux opportunités", en: "Denmark · Open to opportunities" },
   intro: {
-    fr: "J'ai les idées, l'IA fait le travail technique. Je ne code pas et je ne dessine pas à la main : je décris ce que je veux, je guide et je choisis. Voici ce qui en est sorti.",
-    en: "I bring the ideas, AI does the technical work. I don't code or draw by hand: I describe what I want, I guide and I choose. Here is what came out of it."
+    fr: "J'imagine des outils utiles au marketing et je les construis avec l'IA, sans coder. Automatisation, data, web : voici mes projets.",
+    en: "I design useful marketing tools and build them with AI, without coding. Automation, data, web: here are my projects."
   },
   aboutTitle: {
-    fr: "Mes idées, réalisées avec l'intelligence artificielle.",
-    en: "My ideas, brought to life with artificial intelligence."
+    fr: "Je pars d'un besoin réel et je pilote l'IA jusqu'au résultat.",
+    en: "I start from a real need and steer AI all the way to the result."
   },
   aboutText: {
-    fr: "Tous les projets de ce portfolio ont été créés avec l'IA. Mon rôle : imaginer le projet, expliquer clairement à l'IA ce que j'attends, tester le résultat, demander des corrections et décider quand c'est prêt. Je n'écris pas le code moi-même, je dirige la création du début à la fin.",
-    en: "Every project in this portfolio was created with AI. My role: imagine the project, explain clearly to the AI what I expect, test the result, ask for changes and decide when it is ready. I don't write the code myself; I direct the creation from start to finish."
+    fr: "Je travaille en marketing digital : campagnes, offres, données clients. Chaque projet part d'un besoin concret : gagner du temps, rendre des chiffres lisibles, présenter une idée. Je ne code pas, je décris ce que je veux, je teste chaque étape et je décide quand c'est prêt. L'IA écrit le code. Ce portfolio grandit au fil de mes projets.",
+    en: "I work in digital marketing: campaigns, offers, customer data. Every project starts from a concrete need: saving time, making numbers readable, presenting an idea. I don't code, I describe what I want, test each step and decide when it is ready. AI writes the code. This portfolio grows with each new project."
   },
   skills: [
-    { title: { fr: "Idées", en: "Ideas" }, items: { fr: "Concept, style, contenu", en: "Concept, style, content" } },
-    { title: { fr: "Direction", en: "Direction" }, items: { fr: "Guider l'IA, tester, corriger", en: "Guiding AI, testing, refining" } },
-    { title: { fr: "Outils IA", en: "AI tools" }, items: "Claude, Claude Code" },
+    { title: "Marketing", items: { fr: "Campagnes, codes promo, offres", en: "Campaigns, discount codes, offers" } },
+    { title: "Data", items: { fr: "Tableau, data storytelling", en: "Tableau, data storytelling" } },
+    { title: { fr: "IA", en: "AI" }, items: "Claude, Claude Code, Gemini, Google AI Studio" },
     { title: { fr: "Langues", en: "Languages" }, items: { fr: "Français, anglais", en: "French, English" } }
   ],
   stats: [
-    { value: "auto", label: { fr: "Projets réalisés avec l'IA", en: "Projects made with AI" } },   // "auto" = nombre de projets ci-dessous
-    { value: "100%", label: { fr: "Créé avec l'IA", en: "Made with AI" } },
-    { value: "0", label: { fr: "Ligne de code écrite à la main", en: "Lines of code written by hand" } },
-    { value: "2", label: { fr: "Langues : français et anglais", en: "Languages: French and English" } }
+    { value: "auto", label: { fr: "Projets publiés, d'autres à venir", en: "Published projects, more to come" } },   // "auto" = nombre de projets ci-dessous
+    { value: "100%", label: { fr: "De mes projets créés avec l'IA, sans coder", en: "Of my projects made with AI, without coding" } },
+    { value: "2", label: { fr: "Langues de travail : français et anglais", en: "Working languages: French and English" } }
   ],
   email: "emma.rasmusssenn@gmail.com",
   phone: "+45 50 38 13 30",
@@ -325,84 +324,65 @@ const CATEGORIES = {
 
 const PROJECTS = [
   {
-    title: { fr: "Coupons marketing", en: "Marketing vouchers" },
+    title: { fr: "Codes promo : d'une journée à 15 minutes", en: "Discount codes: from a full day to 15 minutes" },
     category: "app",
     icon: "pencil",
     year: "2026",
     summary: {
-      fr: "Une application web qui crée et suit les codes promo d'une équipe marketing, avec un assistant IA.",
-      en: "A web app that creates and tracks a marketing team's discount codes, with an AI assistant."
+      fr: "Une appli web qui crée les codes promo d'une campagne en un clic, avec un assistant IA.",
+      en: "A web app that creates a campaign's discount codes in one click, with an AI assistant."
     },
     description: {
       fr: [
-        "Dans mon travail, j'ai mené avec une équipe d'ingénieurs l'automatisation de la création des codes promo : besoins, idées et tests. Résultat : une création manuelle qui prenait une journée entière ne prend plus que 15 minutes.",
-        "Ce projet reproduit cette expérience de façon fictive, pour montrer comment cela a été réalisé, et comment l'intelligence artificielle aurait pu l'améliorer encore.",
-        "J'ai travaillé avec Claude Code comme avec un développeur. Je décrivais ce que je voulais et je dessinais la maquette ; Claude écrivait le code par petites étapes. Je testais chaque étape, j'affinais quand quelque chose ne marchait pas, et l'IA corrigeait jusqu'à ce que je valide.",
-        "Le résultat : une application web reliée à une Google Sheet « master » qui assure la traçabilité, avec un tableau de bord des campagnes, la création des codes en un clic (code unique par client/marché ou code générique), des vérifications automatiques (codes en double, dates, pays, nom de campagne), l'import et l'export Excel, et l'historique de qui a créé quoi.",
-        "Un assistant IA (Google Gemini) remplit le formulaire à partir d'une simple phrase, par exemple « 20 % pour Noël en email, Danemark et Suède, 500 codes uniques ». L'application existe en français et en anglais.",
-        "La démo en ligne utilise des données fictives et se remet à zéro chaque nuit. Elle est protégée par un code d'accès : écrivez-moi pour l'obtenir."
+        "Créer les codes promo d'une campagne prenait une journée entière. Après automatisation : 15 minutes.",
+        "Contexte : dans mon travail, l'équipe marketing créait à la main les codes de réduction, un par client ou par marché. Une tâche longue et répétitive.",
+        "Mon rôle : avec une équipe d'ingénieurs, j'ai défini les besoins, proposé les idées et mené les tests. Ce projet en est une reconstitution fictive, que j'ai construite avec l'IA.",
+        "Actions : j'ai dessiné la maquette et décrit chaque fonction à Claude Code, une IA qui écrit le code. Il avançait par petites étapes ; je testais chacune et demandais des corrections jusqu'à validation.",
+        "Résultats : une appli reliée à une Google Sheet de référence, qui garde la trace de chaque code. Création en un clic, contrôles automatiques (doublons, dates, pays, nom de campagne), import et export Excel, historique de qui a créé quoi. Un assistant IA (Google Gemini) remplit le formulaire à partir d'une phrase : « 20 % pour Noël en e-mail, Danemark et Suède, 500 codes uniques ».",
+        "Enseignements : un besoin bien formulé, testé par petites étapes, fonctionne aussi bien avec des ingénieurs qu'avec l'IA.",
+        "Démo en ligne : données fictives, remise à zéro chaque nuit, accès par code. Écrivez-moi pour l'obtenir."
       ],
       en: [
-        "In my job, I led the automation of discount code creation together with a team of engineers: requirements, ideas and testing. The result: a manual process that took a full day now takes 15 minutes.",
-        "This project recreates that experience with fictional data, to show how it was done, and how artificial intelligence could have improved it even further.",
-        "I worked with Claude Code the way I would with a developer. I described what I wanted and sketched the design; Claude wrote the code in small steps. I tested each step, refined my requests when something didn't work, and the AI fixed it until I approved it.",
-        "The result: a web app connected to a master Google Sheet for full traceability, with a campaign dashboard, one-click code creation (a unique code per customer/market or one generic code), automatic checks (duplicate codes, dates, countries, campaign name), Excel import and export, and a history of who created what.",
-        "An AI assistant (Google Gemini) fills in the form from a single sentence, such as \"20% for Christmas by email, Denmark and Sweden, 500 unique codes\". The app is available in French and English.",
-        "The online demo uses sample data and resets every night. It is protected by an access code: contact me to get one."
+        "Creating a campaign's discount codes used to take a full day. After automation: 15 minutes.",
+        "Context: in my job, the marketing team created discount codes by hand, one per customer or market. A long, repetitive task.",
+        "My role: with a team of engineers, I defined the requirements, proposed ideas and led the testing. This project is a fictional recreation that I built with AI.",
+        "Actions: I sketched the design and described each feature to Claude Code, an AI that writes code. It worked in small steps; I tested each one and asked for fixes until I approved it.",
+        "Results: an app connected to a master Google Sheet that keeps track of every code. One-click creation, automatic checks (duplicates, dates, countries, campaign name), Excel import and export, and a history of who created what. An AI assistant (Google Gemini) fills in the form from one sentence: \"20% for Christmas by email, Denmark and Sweden, 500 unique codes\".",
+        "Lessons: a clearly stated need, tested in small steps, works just as well with engineers as with AI.",
+        "Online demo: sample data, reset every night, access by code. Contact me to get one."
       ]
     },
-    role: { fr: "Idée, besoins et tests, réalisé avec l'IA", en: "Idea, requirements and testing, made with AI" },
+    role: { fr: "Besoins, maquette, tests et validation", en: "Requirements, design, testing and approval" },
     tools: "Google Apps Script, Google Sheets, Gemini, Claude Code",
     link: "https://script.google.com/macros/s/AKfycbyNSwqorYMrzztMd-3W56N4A8DpOhQgn3BPu1MF9rVkS_7o35hmR7cAL83U8FKVLNyi/exec",
     image: "",
     gallery: ["images/coupons-dashboard.png", "images/coupons-ai-assistant.png", "images/coupons-access.png"]
   },
   {
-    title: { fr: "Ce portfolio", en: "This portfolio" },
-    category: "web",
-    icon: "star",
-    year: "2026",
-    summary: {
-      fr: "Mon portfolio bilingue, conçu de A à Z en dirigeant l'IA : identité visuelle en pixels, animations et mise en ligne.",
-      en: "My bilingual portfolio, designed from start to finish by directing AI: pixel-based visual identity, animations and publishing."
-    },
-    description: {
-      fr: [
-        "Je voulais un portfolio qui me ressemble : coloré, graphique, inspiré du pixel art, et qui montre qu'on peut créer un vrai site sans savoir coder.",
-        "J'ai joué le rôle de directrice artistique et de cheffe de projet. J'ai défini l'ambiance, choisi les couleurs et les références, écrit les textes et décidé de la structure (présentation, projets, contact). Claude Code a écrit le code ; j'ai testé chaque version, demandé des ajustements et validé chaque étape.",
-        "Le résultat : un site en français et en anglais (bouton FR / EN), avec un grand titre en pixels animé, des illustrations en pixel art générées pour chaque projet, des filtres par catégorie et une fenêtre de détail pour chaque projet.",
-        "Le site est publié gratuitement avec GitHub Pages. Je peux ajouter un nouveau projet moi-même en remplissant un simple bloc de texte, sans toucher au reste du code."
-      ],
-      en: [
-        "I wanted a portfolio that feels like me: colourful, graphic, inspired by pixel art, and proof that you can build a real website without knowing how to code.",
-        "I acted as art director and project manager. I set the mood, chose the colours and references, wrote the texts and decided on the structure (about, projects, contact). Claude Code wrote the code; I tested every version, asked for adjustments and approved each step.",
-        "The result: a website in French and English (FR / EN button), with a large animated pixel title, pixel-art illustrations generated for each project, category filters and a detail window for every project.",
-        "The site is published for free with GitHub Pages. I can add a new project myself by filling in a simple block of text, without touching the rest of the code."
-      ]
-    },
-    role: { fr: "Direction artistique, contenus et tests, réalisé avec l'IA", en: "Art direction, content and testing, made with AI" },
-    tools: "Claude, Claude Code, GitHub Pages",
-    link: "https://ukendtivoriansk.github.io/project_porfolio/",
-    image: "",
-    gallery: ["images/portfolio-accueil.png", "images/portfolio-projets.png", "images/portfolio-detail.png"]
-  },
-  {
-    title: { fr: "Portfolio Tableau", en: "Tableau portfolio" },
+    title: { fr: "Data storytelling avec Tableau", en: "Data storytelling with Tableau" },
     category: "data",
     icon: "eye",
     year: "2026",
     summary: {
-      fr: "Des défis hebdomadaires de data storytelling : transformer des données publiques complexes en enseignements concrets.",
-      en: "Weekly data storytelling challenges: turning complex public datasets into actionable insights."
+      fr: "Des données publiques complexes transformées en graphiques qui aident à décider.",
+      en: "Complex public datasets turned into charts that help people decide."
     },
     description: {
       fr: [
-        "Chaque semaine, j'ai relevé des défis de data storytelling (raconter une histoire avec des données) : partir d'un jeu de données public complexe et en tirer des enseignements concrets, utiles pour décider.",
-        "Tableau est un outil qui transforme des chiffres et des listes en graphiques et en tableaux de bord interactifs. Toutes mes visualisations sont publiées sur mon profil Tableau Public : cliquez sur « Voir en ligne » pour les explorer."
+        "Des tableaux de chiffres bruts, transformés en graphiques que tout le monde comprend.",
+        "Contexte : chaque semaine, j'ai relevé des défis de data storytelling, c'est-à-dire raconter une histoire avec des données.",
+        "Mon rôle : partir d'un jeu de données public complexe et en tirer des enseignements concrets, utiles pour décider.",
+        "Outil : Tableau transforme des chiffres et des listes en graphiques et en tableaux de bord interactifs.",
+        "Résultats : toutes mes visualisations sont publiées sur mon profil Tableau Public. Cliquez sur « Voir en ligne » pour les explorer.",
+        "Pourquoi c'est utile en marketing : un graphique clair aide une équipe à voir ce qui marche et à décider vite."
       ],
       en: [
-        "I took part in weekly data storytelling challenges: starting from complex public datasets and translating them into actionable insights.",
-        "Tableau is a tool that turns numbers and lists into charts and interactive dashboards. All my visualisations are published on my Tableau Public profile: click \"View online\" to explore them."
+        "Raw tables of numbers, turned into charts anyone can understand.",
+        "Context: every week, I took on data storytelling challenges, meaning telling a story with data.",
+        "My role: start from a complex public dataset and draw concrete, decision-ready insights from it.",
+        "Tool: Tableau turns numbers and lists into charts and interactive dashboards.",
+        "Results: all my visualisations are published on my Tableau Public profile. Click \"View online\" to explore them.",
+        "Why it matters in marketing: a clear chart helps a team see what works and decide fast."
       ]
     },
     role: { fr: "Analyse de données et data storytelling", en: "Data analysis and data storytelling" },
@@ -412,17 +392,37 @@ const PROJECTS = [
     gallery: []
   },
   {
-    title: { fr: "[À REMPLACER] Projet cinq", en: "[TO REPLACE] Project five" },
-    category: "branding",
-    icon: "heart",
+    title: { fr: "Ce portfolio", en: "This portfolio" },
+    category: "web",
+    icon: "star",
     year: "2026",
-    summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
-    description: {
-      fr: ["[À REMPLACER] Ce que vous vouliez faire, ce que vous avez demandé à l'IA et le résultat obtenu."],
-      en: ["[TO REPLACE] What you wanted to make, what you asked the AI and the result you got."]
+    summary: {
+      fr: "Un site bilingue créé sans coder, en dirigeant l'IA : identité en pixels, animations, mise en ligne.",
+      en: "A bilingual website built without coding, by directing AI: pixel identity, animations, publishing."
     },
-    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
-    tools: "[À REMPLACER]", link: "", image: "", gallery: []
+    description: {
+      fr: [
+        "Ce site prouve qu'on peut créer un vrai site bilingue sans savoir coder.",
+        "Contexte : je voulais un portfolio qui me ressemble : coloré, graphique, inspiré du pixel art.",
+        "Mon rôle : directrice artistique et cheffe de projet. J'ai choisi l'ambiance, les couleurs et la structure, et j'ai écrit les textes.",
+        "Actions : Claude Code a écrit le code. J'ai testé chaque version, demandé des ajustements et validé chaque étape.",
+        "Résultats : un site en français et en anglais, avec un titre animé en pixels, une illustration générée pour chaque projet, des filtres et une fiche par projet. Il est publié gratuitement avec GitHub Pages.",
+        "Enseignements : j'ai fait concevoir un outil que je mets à jour seule. J'ajoute un projet en remplissant un simple bloc de texte, sans développeur."
+      ],
+      en: [
+        "This site proves you can build a real bilingual website without knowing how to code.",
+        "Context: I wanted a portfolio that feels like me: colourful, graphic, inspired by pixel art.",
+        "My role: art director and project manager. I chose the mood, the colours and the structure, and I wrote the texts.",
+        "Actions: Claude Code wrote the code. I tested every version, asked for adjustments and approved each step.",
+        "Results: a website in French and English, with an animated pixel title, a generated illustration for each project, filters and a detail page per project. It is published for free with GitHub Pages.",
+        "Lessons: I had a tool designed that I can update on my own. I add a project by filling in a simple block of text, with no developer."
+      ]
+    },
+    role: { fr: "Direction artistique, contenus et tests", en: "Art direction, content and testing" },
+    tools: "Claude, Claude Code, GitHub Pages",
+    link: "https://ukendtivoriansk.github.io/project_porfolio/",
+    image: "",
+    gallery: ["images/portfolio-accueil.png", "images/portfolio-projets.png", "images/portfolio-detail.png"]
   }
 ];
 
@@ -520,7 +520,7 @@ const UI = {
   /* ---------- Fill content ---------- */
   function fillContent() {
     document.documentElement.lang = lang;
-    document.title = "Portfolio — " + PROFILE.name;
+    document.title = PROFILE.name + " · " + tx(PROFILE.role);
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = T(el.dataset.i18nHtml); });
     $("nav").setAttribute("aria-label", T("navAria"));
@@ -718,6 +718,7 @@ const UI = {
     }
     function build(fromRandom) {
       const L = target(idx), old = parts, ox = 0, oy = Math.floor((rows - L.h) / 2);
+      if (!old.length) fromRandom = true;   // first build with animation off: no previous shape to morph from
       const n = fromRandom ? L.cells.length : Math.max(old.length, L.cells.length);
       parts = [];
       for (let k = 0; k < n; k++) {
