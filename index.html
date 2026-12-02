@@ -464,12 +464,18 @@ const UI = {
   "use strict";
   const INK = "#0A0A0A", SODIUM = "#F3ACF0", PAPER = "#FFFFFF";
   const ACCENTS = Object.values(CATEGORIES).map(c => c.color);
+  /* Mémoire du navigateur (localStorage) : si le navigateur la bloque (cookies bloqués,
+     navigation privée stricte…), on continue sans elle au lieu d'arrêter tout le site. */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* rien à faire */ } }
+  };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let motionOn = !reduced && localStorage.getItem("pf-motion") !== "off";
+  let motionOn = !reduced && store.get("pf-motion") !== "off";
   const $ = id => document.getElementById(id);
   /* ---------- Language (fr / en) ---------- */
   const qLang = new URLSearchParams(location.search).get("lang");
-  let lang = ["fr", "en"].includes(qLang) ? qLang : localStorage.getItem("pf-lang") || ((navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
+  let lang = ["fr", "en"].includes(qLang) ? qLang : store.get("pf-lang") || ((navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
   if (!UI[lang]) lang = "fr";
   const tx = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ?? v.fr) : v;
   const T = k => UI[lang][k];
@@ -799,10 +805,10 @@ const UI = {
     $("motion-btn").setAttribute("aria-pressed", motionOn);
     $("motion-btn").textContent = `(${T("motion")}${lang === "fr" ? " : " : ": "}${motionOn ? "on" : "off"})`;
   }
-  $("motion-btn").addEventListener("click", () => { motionOn = !motionOn; localStorage.setItem("pf-motion", motionOn ? "on" : "off"); applyMotion(); restartHero(); });
+  $("motion-btn").addEventListener("click", () => { motionOn = !motionOn; store.set("pf-motion", motionOn ? "on" : "off"); applyMotion(); restartHero(); });
 
   $("lang-btn").addEventListener("click", () => {
-    lang = lang === "fr" ? "en" : "fr"; localStorage.setItem("pf-lang", lang);
+    lang = lang === "fr" ? "en" : "fr"; store.set("pf-lang", lang);
     const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u);
     fillContent(); applyMotion(); renderFilters(); renderGrid(); restartHero.relayout();
     if (current >= 0) fillModal(current);
