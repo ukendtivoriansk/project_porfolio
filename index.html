@@ -307,7 +307,8 @@ const PROFILE = {
   email: "emma.rasmusssenn@gmail.com",
   phone: "+45 50 38 13 30",
   links: [
-    { label: "GitHub", url: "https://github.com/ukendtivoriansk" }
+    { label: "GitHub", url: "https://github.com/ukendtivoriansk" },
+    { label: "Tableau Public", url: "https://public.tableau.com/app/profile/djetti/vizzes" }
   ]
 };
 
@@ -317,7 +318,8 @@ const CATEGORIES = {
   web:      { label: { fr: "Site web", en: "Website" }, color: "#F04FE0", bg: "#F3ACF0", motif: "#FF5A36", pattern: "crosses" },
   design:   { label: "Design",                          color: "#1FAE78", bg: "#1FAE78", motif: "#2370E8", pattern: "grid" },
   branding: { label: { fr: "Identité", en: "Branding" }, color: "#F5B800", bg: "#F5B800", motif: "#FF5A36", pattern: "waves" },
-  app:      { label: { fr: "Appli", en: "App" },         color: "#A98BF7", bg: "#A98BF7", motif: "#2370E8", pattern: "checker" }
+  app:      { label: { fr: "Appli", en: "App" },         color: "#A98BF7", bg: "#A98BF7", motif: "#2370E8", pattern: "checker" },
+  data:     { label: { fr: "Données", en: "Data" },       color: "#FF5A36", bg: "#FF5A36", motif: "#F5B800", pattern: "grid" }
 };
 /* Icônes pixel disponibles pour "icon" : house, chair, person, computer, heart, eye, star, pencil */
 
@@ -410,17 +412,29 @@ const PROJECTS = [
     gallery: ["images/portfolio-accueil.png", "images/portfolio-projets.png", "images/portfolio-detail.png"]
   },
   {
-    title: { fr: "[À REMPLACER] Projet trois", en: "[TO REPLACE] Project three" },
-    category: "design",
+    title: { fr: "Portfolio Tableau", en: "Tableau portfolio" },
+    category: "data",
     icon: "eye",
     year: "2026",
-    summary: { fr: "[À REMPLACER] Une phrase qui résume le projet.", en: "[TO REPLACE] One sentence that sums up the project." },
-    description: {
-      fr: ["[À REMPLACER] Ce que vous vouliez faire, ce que vous avez demandé à l'IA et le résultat obtenu."],
-      en: ["[TO REPLACE] What you wanted to make, what you asked the AI and the result you got."]
+    summary: {
+      fr: "Des défis hebdomadaires de data storytelling : transformer des données publiques complexes en enseignements concrets.",
+      en: "Weekly data storytelling challenges: turning complex public datasets into actionable insights."
     },
-    role: { fr: "Idée et direction, réalisé avec l'IA", en: "Idea and direction, made with AI" },
-    tools: "[À REMPLACER]", link: "", image: "", gallery: []
+    description: {
+      fr: [
+        "Chaque semaine, j'ai relevé des défis de data storytelling (raconter une histoire avec des données) : partir d'un jeu de données public complexe et en tirer des enseignements concrets, utiles pour décider.",
+        "Tableau est un outil qui transforme des chiffres et des listes en graphiques et en tableaux de bord interactifs. Toutes mes visualisations sont publiées sur mon profil Tableau Public : cliquez sur « Voir en ligne » pour les explorer."
+      ],
+      en: [
+        "I took part in weekly data storytelling challenges: starting from complex public datasets and translating them into actionable insights.",
+        "Tableau is a tool that turns numbers and lists into charts and interactive dashboards. All my visualisations are published on my Tableau Public profile: click \"View online\" to explore them."
+      ]
+    },
+    role: { fr: "Analyse de données et data storytelling", en: "Data analysis and data storytelling" },
+    tools: "Tableau Public",
+    link: "https://public.tableau.com/app/profile/djetti/vizzes",
+    image: "",
+    gallery: []
   },
   {
     title: { fr: "[À REMPLACER] Projet cinq", en: "[TO REPLACE] Project five" },
