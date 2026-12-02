@@ -719,6 +719,7 @@ const UI = {
     }
     function build(fromRandom) {
       const L = target(idx), old = parts, ox = 0, oy = Math.floor((rows - L.h) / 2);
+      if (!old.length) fromRandom = true;   // first build with animation off: no previous shape to morph from
       const n = fromRandom ? L.cells.length : Math.max(old.length, L.cells.length);
       parts = [];
       for (let k = 0; k < n; k++) {
